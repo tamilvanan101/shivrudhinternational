@@ -91,7 +91,8 @@ export const PRODUCTS: Product[] = [
     description:
       'We supply sun-dried red chillies selected for colour (ASTA) and pungency. Whole, stemless, and crushed grades are available, cleaned and graded for export to spice packers, sauce makers, and oleoresin extractors.',
     origin: 'Tamil Nadu',
-    image: '/products/chilli.svg',
+    image: '/video/chilli-poster.jpg',
+    video: { src: '/video/chilli.mp4', poster: '/video/chilli-poster.jpg' },
     emoji: '🌶️',
     featured: true,
     forms: ['Whole', 'Stemless', 'Crushed'],
@@ -113,7 +114,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Black pepper graded by bulk density (g/l), machine-cleaned and free of foreign matter. Whole and ground, suitable for spice packers and food manufacturers.',
     origin: 'Tamil Nadu & South India',
-    image: '/products/pepper.svg',
+    image: '/video/pepper-poster.jpg',
+    video: { src: '/video/pepper.mp4', poster: '/video/pepper-poster.jpg' },
     emoji: '⚫',
     featured: false,
     forms: ['Whole', 'Ground'],
@@ -134,7 +136,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Green cardamom graded by size (mm) and colour, with strong aroma and oil content. Sourced from the hills of South India for spice, confectionery, and beverage buyers.',
     origin: 'Western Ghats, South India',
-    image: '/products/cardamom.svg',
+    image: '/video/cardamom-poster.jpg',
+    video: { src: '/video/cardamom.mp4', poster: '/video/cardamom-poster.jpg' },
     emoji: '🫛',
     featured: false,
     forms: ['Whole pods'],
@@ -155,7 +158,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Shade-dried moringa leaf powder retaining colour and nutrients, plus dried drumstick pods. Popular with nutraceutical, health-food, and supplement buyers. Tested for moisture and microbial load.',
     origin: 'Tamil Nadu',
-    image: '/products/moringa.svg',
+    image: '/video/moringa-poster.jpg',
+    video: { src: '/video/moringa.mp4', poster: '/video/moringa-poster.jpg' },
     emoji: '🌿',
     featured: false,
     forms: ['Leaf powder', 'Dried pods'],

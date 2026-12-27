@@ -127,7 +127,9 @@ public/
 Short muted looping clips live in `public/video/` (each about 1 MB, with a
 `-poster.jpg` still shown first). They are AI-generated, so the site labels them
 "Illustrative video". Used on the home hero (turmeric), the "Packed for export"
-section (packing), and the jasmine and turmeric product pages.
+section (packing), and all six product pages (jasmine, turmeric, chilli, pepper,
+cardamom, moringa). Each product's clip and poster are set in
+`src/data/products.ts`.
 
 To replace a clip: crop any watermark, remove audio and keep it under about
 5 MB, for example:
@@ -149,8 +151,9 @@ Temporary placeholders still in the site (replace before going live):
 
 - [ ] **Web3Forms key:** set `PUBLIC_WEB3FORMS_KEY` as a build variable in
       Cloudflare. Until it is set, the quote form shows an "email us" message.
-- [ ] **Product photos:** `public/products/*.svg` are placeholder artwork.
-      Add real photos and change the `image` paths in `src/data/products.ts`.
+- [ ] **Real product photos:** the clips and posters are AI-generated. Replace
+      them with real photos or footage when available. The old
+      `public/products/*.svg` placeholders are no longer used.
 - [ ] **Contact details:** phone, address, IEC and GSTIN in
       `src/data/company.ts` are placeholders. Replace them, then set
       `CONTACT_IS_PLACEHOLDER` to `false`.
