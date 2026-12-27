@@ -99,14 +99,21 @@ const steps = [
       </p>
     </div>
     <div class="reveal relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-lg">
-      <img
-        src="/video/hero-turmeric-poster.jpg"
-        alt="Turmeric fingers in a jute sack"
+      <video
         class="h-full w-full object-cover"
-        loading="lazy"
-      />
+        data-loop-media
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/video/jasmine-poster.jpg"
+        aria-label="Jasmine buds in a field with a basket of freshly picked flowers"
+      >
+        <source src="/video/jasmine.mp4" type="video/mp4" />
+      </video>
       <span class="absolute bottom-3 left-3 rounded bg-spice-900/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cream-100">
-        Illustrative image
+        Illustrative video
       </span>
     </div>
   </section>
