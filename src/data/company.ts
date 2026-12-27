@@ -7,6 +7,12 @@
  */
 export const CONTACT_IS_PLACEHOLDER = true;
 
+/**
+ * YouTube video ID for the About page (the 11 characters after `v=` in the
+ * link). Leave empty to hide the video section.
+ */
+export const ABOUT_VIDEO_ID = '';
+
 // Fill these in with real values, then set CONTACT_IS_PLACEHOLDER to false.
 const DETAILS = {
   phone: '+91 00000 00000',
