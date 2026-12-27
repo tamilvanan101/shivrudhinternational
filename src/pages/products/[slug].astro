@@ -115,9 +115,7 @@ const quoteHref = `/quote?product=${encodeURIComponent(product.name)}`;
             href={`/products/${p.slug}`}
             class="group flex items-center gap-4 rounded-xl border border-spice-100 bg-white p-4 transition hover:shadow-md"
           >
-            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-spice-50 text-3xl">
-              {p.emoji}
-            </span>
+            <img src={p.image} alt="" class="h-14 w-14 shrink-0 rounded-lg object-cover" />
             <span>
               <span class="block font-semibold text-spice-800 group-hover:text-gold-600">{p.name}</span>
               <span class="block text-xs text-spice-500">{p.origin}</span>
@@ -127,4 +125,15 @@ const quoteHref = `/quote?product=${encodeURIComponent(product.name)}`;
       }
     </div>
   </section>
+
+  <!-- Mobile: keep the quote action in reach while scrolling -->
+  <div class="h-20 md:hidden"></div>
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-spice-100 bg-cream-50/95 p-3 backdrop-blur md:hidden">
+    <a
+      href={quoteHref}
+      class="block rounded-lg bg-gold-500 px-5 py-3 text-center font-semibold text-spice-900 shadow-sm"
+    >
+      Request a Quote for {product.name}
+    </a>
+  </div>
 </Base>
