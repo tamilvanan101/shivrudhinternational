@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { PRODUCTS } from '../data/products';
+import { COMPANY } from '../data/company';
 
+// Set PUBLIC_WEB3FORMS_KEY as a build variable on the host. Web3Forms keys are
+// designed to be public, so this only keeps the key out of git history.
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 
 <Base title="Request a Quote — Shivrudh International" description="Request a quote for jasmine, turmeric and Tamil Nadu spices. Tell us the product, quantity and destination.">
@@ -23,7 +27,7 @@ import { PRODUCTS } from '../data/products';
       class="lg:col-span-2 space-y-5"
     >
       <!-- Web3Forms: replace with your own access key from https://web3forms.com (free) -->
-      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="access_key" value={web3formsKey} />
       <input type="hidden" name="subject" value="New quote request — Shivrudh International" />
       <input type="hidden" name="from_name" value="Shivrudh International Website" />
       <!-- Honeypot spam trap -->
@@ -91,6 +95,14 @@ import { PRODUCTS } from '../data/products';
         ></textarea>
       </div>
 
+      <p
+        id="form-unavailable"
+        class="hidden rounded-lg border border-gold-500 bg-gold-400/20 px-4 py-3 text-sm text-spice-800"
+      >
+        Online submission is not active yet. Please email us at
+        <a href={`mailto:${COMPANY.email}`} class="font-semibold underline">{COMPANY.email}</a>.
+      </p>
+
       <button
         type="submit"
         class="rounded-lg bg-gold-500 px-7 py-3 font-semibold text-spice-900 shadow-sm transition hover:bg-gold-400"
@@ -130,6 +142,16 @@ import { PRODUCTS } from '../data/products';
     if (wanted && select) {
       const match = Array.from(select.options).find((o) => o.value === wanted);
       if (match) select.value = match.value;
+    }
+
+    // Without an access key the form cannot deliver, so say so instead of failing.
+    const form = document.querySelector('form');
+    const key = form?.querySelector<HTMLInputElement>('input[name="access_key"]')?.value;
+    if (form && !key) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('form-unavailable')?.classList.remove('hidden');
+      });
     }
   </script>
 </Base>

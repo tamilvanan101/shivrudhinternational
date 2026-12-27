@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { COMPANY } from '../data/company';
 ---
 
 <Base title="Contact — Shivrudh International" description="Get in touch with Shivrudh International, Tamil Nadu spice and agri exporters.">
@@ -18,7 +19,25 @@ import Base from '../layouts/Base.astro';
         <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📍</span>
         <div>
           <h2 class="font-semibold text-spice-800">Location</h2>
-          <p class="mt-1 text-spice-600">Tamil Nadu, India</p>
+          <p class="mt-1 text-spice-600">{COMPANY.address}</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📞</span>
+        <div>
+          <h2 class="font-semibold text-spice-800">Phone</h2>
+          <p class="mt-1">
+            <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="text-spice-600 hover:text-gold-600">{COMPANY.phone}</a>
+          </p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">🏷️</span>
+        <div>
+          <h2 class="font-semibold text-spice-800">Registrations</h2>
+          <p class="mt-1 text-spice-600">
+            {COMPANY.identifiers.map((i) => <span class="mr-4 inline-block">{i.label}: {i.value}</span>)}
+          </p>
         </div>
       </div>
       <div class="flex gap-4">
@@ -26,8 +45,8 @@ import Base from '../layouts/Base.astro';
         <div>
           <h2 class="font-semibold text-spice-800">Email</h2>
           <p class="mt-1">
-            <a href="mailto:info@shivrudhinternational.com" class="text-spice-600 hover:text-gold-600">
-              info@shivrudhinternational.com
+            <a href={`mailto:${COMPANY.email}`} class="text-spice-600 hover:text-gold-600">
+              {COMPANY.email}
             </a>
           </p>
         </div>

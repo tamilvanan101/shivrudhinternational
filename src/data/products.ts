@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Product catalogue for Shivrudh International.
  *
- * Jasmine and turmeric lead, per the brief. Add or edit products here — the
+ * Jasmine and turmeric lead, per the brief. Add or edit products here â€” the
  * homepage, listing page, and detail pages all read from this single source.
  *
  * `featured: true` surfaces a product on the homepage grid.
@@ -39,12 +39,12 @@ export const PRODUCTS: Product[] = [
     botanical: 'Jasminum sambac (Madurai Malli)',
     tagline: 'The fragrance of Madurai, packed for the world.',
     summary:
-      'Hand-picked Madurai jasmine — prized for its deep fragrance and long shelf life. Available fresh, dried, and as concrete for the perfume trade.',
+      'Hand-picked Madurai jasmine â€” prized for its deep fragrance and long shelf life. Available fresh, dried, and as concrete for the perfume trade.',
     description:
       'Madurai Malli jasmine carries a Geographical Indication tag and is renowned worldwide for its intense, lasting fragrance. We source directly from farmer clusters around Madurai, grade by bud size and freshness, and pack to preserve aroma through the cold chain. Suitable for the fresh-flower trade, temple and event markets, dried-flower buyers, and fragrance houses sourcing jasmine concrete and absolute.',
     origin: 'Madurai, Tamil Nadu',
-    image: '/products/jasmine.jpg',
-    emoji: '🌼',
+    image: '/products/jasmine.svg',
+    emoji: 'ðŸŒ¼',
     featured: true,
     forms: ['Fresh buds', 'Dried flowers', 'Jasmine concrete'],
     specs: [
@@ -61,12 +61,12 @@ export const PRODUCTS: Product[] = [
     botanical: 'Curcuma longa (Erode / Salem)',
     tagline: 'High-curcumin turmeric from the turmeric capital of India.',
     summary:
-      'Erode and Salem turmeric with strong colour and curcumin content. Fingers, bulbs, and finger-milled powder — polished and ready for export.',
+      'Erode and Salem turmeric with strong colour and curcumin content. Fingers, bulbs, and finger-milled powder â€” polished and ready for export.',
     description:
       'Erode is known as the turmeric city of India, and the region\'s turmeric is valued for its rich colour and curcumin levels. We supply whole fingers, bulbs, and stone-ground powder, sortex-cleaned and tested for moisture and curcumin. Ideal for spice packers, food manufacturers, nutraceutical buyers, and cosmetic formulators.',
     origin: 'Erode & Salem, Tamil Nadu',
-    image: '/products/turmeric.jpg',
-    emoji: '🟡',
+    image: '/products/turmeric.svg',
+    emoji: 'ðŸŸ¡',
     featured: true,
     forms: ['Whole fingers', 'Bulbs', 'Ground powder'],
     specs: [
@@ -87,8 +87,8 @@ export const PRODUCTS: Product[] = [
     description:
       'We supply sun-dried red chillies selected for colour (ASTA) and pungency. Whole, stemless, and crushed grades are available, cleaned and graded for export to spice packers, sauce makers, and oleoresin extractors.',
     origin: 'Tamil Nadu',
-    image: '/products/chilli.jpg',
-    emoji: '🌶️',
+    image: '/products/chilli.svg',
+    emoji: 'ðŸŒ¶ï¸',
     featured: true,
     forms: ['Whole', 'Stemless', 'Crushed'],
     specs: [
@@ -109,8 +109,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Black pepper graded by bulk density (g/l), machine-cleaned and free of foreign matter. Whole and ground, suitable for spice packers and food manufacturers.',
     origin: 'Tamil Nadu & South India',
-    image: '/products/pepper.jpg',
-    emoji: '⚫',
+    image: '/products/pepper.svg',
+    emoji: 'âš«',
     featured: false,
     forms: ['Whole', 'Ground'],
     specs: [
@@ -130,8 +130,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Green cardamom graded by size (mm) and colour, with strong aroma and oil content. Sourced from the hills of South India for spice, confectionery, and beverage buyers.',
     origin: 'Western Ghats, South India',
-    image: '/products/cardamom.jpg',
-    emoji: '🫛',
+    image: '/products/cardamom.svg',
+    emoji: 'ðŸ«›',
     featured: false,
     forms: ['Whole pods'],
     specs: [
@@ -151,8 +151,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Shade-dried moringa leaf powder retaining colour and nutrients, plus dried drumstick pods. Popular with nutraceutical, health-food, and supplement buyers. Tested for moisture and microbial load.',
     origin: 'Tamil Nadu',
-    image: '/products/moringa.jpg',
-    emoji: '🌿',
+    image: '/products/moringa.svg',
+    emoji: 'ðŸŒ¿',
     featured: false,
     forms: ['Leaf powder', 'Dried pods'],
     specs: [
@@ -169,3 +169,4 @@ export const FEATURED = PRODUCTS.filter((p) => p.featured);
 export function productBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
+

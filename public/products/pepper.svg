@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Black Pepper">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5e2dc"/><stop offset="1" stop-color="#4a4540"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="#2b2825" opacity="0.18"><circle cx="150" cy="140" r="90"/><circle cx="660" cy="470" r="130"/><circle cx="640" cy="120" r="50"/><circle cx="130" cy="500" r="60"/></g>
+  <text x="400" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#22351f">Black Pepper</text>
+  <text x="400" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#22351f" opacity="0.7">Piper nigrum</text>
+</svg>

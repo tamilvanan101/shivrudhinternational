@@ -129,7 +129,14 @@ public/
 - [x] Mobile header shows all page links.
 - [x] Quote form preselects the product from `/quote?product=Name`.
 - [x] `sitemap.xml`, `robots.txt`, canonical and `og:url` tags, custom 404 page.
-- [ ] Add the Web3Forms access key in `src/pages/quote.astro`
-      (replace `YOUR_WEB3FORMS_ACCESS_KEY`) so quote requests are emailed.
-- [ ] Replace emoji placeholders with real product photography.
-- [ ] Add phone, address and any company identifiers to Contact and the footer.
+Temporary placeholders still in the site (replace before going live):
+
+- [ ] **Web3Forms key:** set `PUBLIC_WEB3FORMS_KEY` as a build variable in
+      Cloudflare. Until it is set, the quote form shows an "email us" message.
+- [ ] **Product photos:** `public/products/*.svg` are placeholder artwork.
+      Add real photos and change the `image` paths in `src/data/products.ts`.
+- [ ] **Contact details:** phone, address, IEC and GSTIN in
+      `src/data/company.ts` are placeholders. Replace them, then set
+      `CONTACT_IS_PLACEHOLDER` to `false`.
+- [ ] **Email:** confirm `info@shivrudhinternational.com` actually receives mail
+      (for example Cloudflare Email Routing forwarding to your inbox).
