@@ -42,12 +42,23 @@ import { FEATURED } from '../data/products';
       </div>
       <div class="grid grid-cols-2 gap-4">
         {
-          FEATURED.slice(0, 4).map((p) => (
-            <div class="grid aspect-square place-items-center rounded-2xl bg-gradient-to-br from-spice-600 to-spice-700 text-6xl shadow-lg">
+          FEATURED.slice(0, 3).map((p) => (
+            <a
+              href={`/products/${p.slug}`}
+              class="grid aspect-square place-items-center rounded-2xl bg-gradient-to-br from-spice-600 to-spice-700 text-6xl shadow-lg transition hover:from-spice-500"
+              aria-label={p.name}
+            >
               {p.emoji}
-            </div>
+            </a>
           ))
         }
+        <a
+          href="/quote"
+          class="flex aspect-square flex-col items-center justify-center rounded-2xl bg-gold-500 p-4 text-center text-spice-900 shadow-lg transition hover:bg-gold-400"
+        >
+          <span class="font-serif text-xl font-bold leading-tight">Request a Quote</span>
+          <span class="mt-1 text-sm">Pricing &amp; samples &rarr;</span>
+        </a>
       </div>
     </div>
   </section>

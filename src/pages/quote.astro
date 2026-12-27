@@ -2,9 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { PRODUCTS } from '../data/products';
 
-// Prefill the product dropdown if the user arrived from a product page
-// (e.g. /quote?product=Turmeric).
-const preselected = Astro.url.searchParams.get('product') ?? '';
 ---
 
 <Base title="Request a Quote — Shivrudh International" description="Request a quote for jasmine, turmeric and Tamil Nadu spices. Tell us the product, quantity and destination.">
@@ -70,12 +67,10 @@ const preselected = Astro.url.searchParams.get('product') ?? '';
             <option value="">Select a product</option>
             {
               PRODUCTS.map((p) => (
-                <option value={p.name} selected={p.name === preselected}>
-                  {p.name}
-                </option>
+                <option value={p.name}>{p.name}</option>
               ))
             }
-            <option value="Other" selected={preselected === 'Other'}>Other / multiple</option>
+            <option value="Other">Other / multiple</option>
           </select>
         </div>
         <div>
@@ -126,4 +121,15 @@ const preselected = Astro.url.searchParams.get('product') ?? '';
       </div>
     </aside>
   </section>
+
+  <script>
+    // Static build cannot read the query string, so preselect in the browser.
+    // /quote?product=Turmeric selects the matching option.
+    const wanted = new URLSearchParams(window.location.search).get('product');
+    const select = document.getElementById('product') as HTMLSelectElement | null;
+    if (wanted && select) {
+      const match = Array.from(select.options).find((o) => o.value === wanted);
+      if (match) select.value = match.value;
+    }
+  </script>
 </Base>

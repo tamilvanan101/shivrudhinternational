@@ -12,6 +12,9 @@ const {
   title = 'Shivrudh International — Tamil Nadu Spice & Agri Exports',
   description = 'Shivrudh International is a Tamil Nadu based trading company exporting Madurai jasmine, Erode turmeric and quality spices to buyers worldwide. Request a quote today.',
 } = Astro.props;
+
+// Absolute canonical URL, built from `site` in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -24,6 +27,8 @@ const {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
   </head>
   <body class="flex min-h-screen flex-col">

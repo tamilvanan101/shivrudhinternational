@@ -124,8 +124,12 @@ public/
 
 ## To do
 
+- [x] Attach the custom domain to the Worker (done, site serves on
+      `shivrudhinternational.com`).
+- [x] Mobile header shows all page links.
+- [x] Quote form preselects the product from `/quote?product=Name`.
+- [x] `sitemap.xml`, `robots.txt`, canonical and `og:url` tags, custom 404 page.
 - [ ] Add the Web3Forms access key in `src/pages/quote.astro`
       (replace `YOUR_WEB3FORMS_ACCESS_KEY`) so quote requests are emailed.
 - [ ] Replace emoji placeholders with real product photography.
-- [ ] Attach the custom domain to the Worker once Cloudflare shows the domain
-      as **Active**.
+- [ ] Add phone, address and any company identifiers to Contact and the footer.

@@ -50,7 +50,6 @@ const links = [
       </a>
     </div>
 
-    <!-- Mobile: quote button only, keeps the bar clean -->
     <a
       href="/quote"
       class="rounded-md bg-gold-500 px-3.5 py-2 text-sm font-semibold text-spice-900 md:hidden"
@@ -58,4 +57,23 @@ const links = [
       Quote
     </a>
   </nav>
+
+  <!-- Mobile: full page links in a second row -->
+  <div class="border-t border-spice-100 md:hidden">
+    <div class="mx-auto flex max-w-6xl justify-between px-3 py-1.5">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={[
+              'rounded-md px-3 py-1.5 text-sm font-medium',
+              isActive(l.href) ? 'bg-spice-100 text-spice-800' : 'text-spice-700',
+            ]}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
 </header>
