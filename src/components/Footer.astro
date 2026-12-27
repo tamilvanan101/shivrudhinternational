@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
       <h3 class="text-sm font-semibold uppercase tracking-wider text-gold-400">Get in touch</h3>
       <ul class="mt-4 space-y-2 text-sm text-cream-200">
         <li>{COMPANY.address}</li>
-        <li><a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="hover:text-cream-50">{COMPANY.phone}</a></li>
+        {COMPANY.phone && <li><a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="hover:text-cream-50">{COMPANY.phone}</a></li>}
         <li><a href={`mailto:${COMPANY.email}`} class="hover:text-cream-50">{COMPANY.email}</a></li>
         {COMPANY.identifiers.map((i) => <li class="text-xs">{i.label}: {i.value}</li>)}
         <li><a href="/quote" class="hover:text-cream-50">Send an enquiry &rarr;</a></li>

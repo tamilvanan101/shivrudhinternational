@@ -7,9 +7,8 @@
  */
 export const CONTACT_IS_PLACEHOLDER = true;
 
-export const COMPANY = {
-  name: 'Shivrudh International',
-  email: 'info@shivrudhinternational.com',
+// Fill these in with real values, then set CONTACT_IS_PLACEHOLDER to false.
+const DETAILS = {
   phone: '+91 00000 00000',
   address: 'Street address, City - 000000, Tamil Nadu, India',
   identifiers: [
@@ -18,8 +17,20 @@ export const COMPANY = {
   ],
 };
 
+/**
+ * What the site actually shows. While the details above are placeholders, the
+ * phone, full address and identifiers are hidden so nothing fake is published.
+ */
+export const COMPANY = {
+  name: 'Shivrudh International',
+  email: 'info@shivrudhinternational.com',
+  phone: CONTACT_IS_PLACEHOLDER ? null : DETAILS.phone,
+  address: CONTACT_IS_PLACEHOLDER ? 'Tamil Nadu, India' : DETAILS.address,
+  identifiers: CONTACT_IS_PLACEHOLDER ? [] : DETAILS.identifiers,
+};
+
 if (CONTACT_IS_PLACEHOLDER) {
   console.warn(
-    '[shivrudh] src/data/company.ts still has placeholder contact details. Replace them before going live.',
+    '[shivrudh] Contact details are placeholders. Phone, address and identifiers are hidden until real values are set in src/data/company.ts.',
   );
 }

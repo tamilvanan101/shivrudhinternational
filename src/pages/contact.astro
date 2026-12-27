@@ -22,24 +22,32 @@ import { COMPANY } from '../data/company';
           <p class="mt-1 text-spice-600">{COMPANY.address}</p>
         </div>
       </div>
-      <div class="flex gap-4">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📞</span>
-        <div>
-          <h2 class="font-semibold text-spice-800">Phone</h2>
-          <p class="mt-1">
-            <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="text-spice-600 hover:text-gold-600">{COMPANY.phone}</a>
-          </p>
-        </div>
-      </div>
-      <div class="flex gap-4">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">🏷️</span>
-        <div>
-          <h2 class="font-semibold text-spice-800">Registrations</h2>
-          <p class="mt-1 text-spice-600">
-            {COMPANY.identifiers.map((i) => <span class="mr-4 inline-block">{i.label}: {i.value}</span>)}
-          </p>
-        </div>
-      </div>
+      {
+        COMPANY.phone && (
+          <div class="flex gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📞</span>
+            <div>
+              <h2 class="font-semibold text-spice-800">Phone</h2>
+              <p class="mt-1">
+                <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="text-spice-600 hover:text-gold-600">{COMPANY.phone}</a>
+              </p>
+            </div>
+          </div>
+        )
+      }
+      {
+        COMPANY.identifiers.length > 0 && (
+          <div class="flex gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">🏷️</span>
+            <div>
+              <h2 class="font-semibold text-spice-800">Registrations</h2>
+              <p class="mt-1 text-spice-600">
+                {COMPANY.identifiers.map((i) => <span class="mr-4 inline-block">{i.label}: {i.value}</span>)}
+              </p>
+            </div>
+          </div>
+        )
+      }
       <div class="flex gap-4">
         <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">✉️</span>
         <div>
