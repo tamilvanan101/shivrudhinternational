@@ -48,6 +48,12 @@ body {
   font-family: var(--font-serif);
 }
 
+/* Slim gold scrollbar for horizontal reels on dark sections. */
+.reel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-500) var(--color-spice-700);
+}
+
 /* Scroll reveal. Only hides content when JS has added the `js` class, so the
    page stays fully visible without JavaScript. */
 .js .reveal {
