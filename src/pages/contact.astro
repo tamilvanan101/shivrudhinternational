@@ -1,85 +1,176 @@
 ---
 import Base from '../layouts/Base.astro';
 import { COMPANY } from '../data/company';
+
+const mailHref = `mailto:${COMPANY.email}?subject=${encodeURIComponent('Enquiry from website')}`;
+
+// Line icons, same style as the About page.
+const ICON = {
+  pin: 'M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
+  badge: 'M12 3l2.2 1.6 2.7-.1.9 2.6 2.2 1.6-.8 2.6.8 2.6-2.2 1.6-.9 2.6-2.7-.1L12 21l-2.2-1.6-2.7.1-.9-2.6-2.2-1.6.8-2.6-.8-2.6 2.2-1.6.9-2.6 2.7.1zM9 12.5l2 2 4-4',
+  list: 'M9 4h6v3H9zM7 5H6a1 1 0 00-1 1v14a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1h-1M9 12h6M9 16h4',
+};
+
+const include = [
+  'Product and grade',
+  'Quantity, and whether it is a one-time or repeat order',
+  'Destination country and port',
+  'Packaging and labelling needs',
+  'Preferred delivery and payment terms',
+];
 ---
 
-<Base title="Contact — Shivrudh International" description="Get in touch with Shivrudh International, Tamil Nadu spice and agri exporters.">
-  <section class="border-b border-spice-100 bg-spice-800 text-cream-50">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <h1 class="font-serif text-4xl font-bold">Contact us</h1>
-      <p class="mt-3 max-w-2xl text-cream-200">
-        We&rsquo;d love to hear about your requirement. Reach out and we&rsquo;ll respond promptly.
+<Base title="Contact — Shivrudh International" description="Get in touch with Shivrudh International, Tamil Nadu spice and agri exporters. Send your product, quantity and destination.">
+  <!-- Intro -->
+  <section class="relative overflow-hidden bg-spice-800 text-cream-50">
+    <div
+      class="absolute inset-0 opacity-25"
+      style="background-image: radial-gradient(circle at 12% 30%, #e6a817 0, transparent 35%), radial-gradient(circle at 88% 80%, #729c63 0, transparent 40%);"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-5 py-20">
+      <span class="inline-block rounded-full bg-spice-700 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-400">
+        Contact
+      </span>
+      <h1 class="mt-5 max-w-3xl font-serif text-4xl font-bold leading-tight sm:text-5xl">
+        Tell us what you need. We&rsquo;ll take it from there.
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-cream-200">
+        Send your product, quantity and destination, and we&rsquo;ll reply with
+        specifications, pricing and lead time.
       </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/quote"
+          class="rounded-lg bg-gold-500 px-6 py-3 font-semibold text-spice-900 shadow-sm transition hover:bg-gold-400"
+        >
+          Request a Quote
+        </a>
+        <a
+          href={mailHref}
+          class="rounded-lg border border-cream-200/40 px-6 py-3 font-semibold text-cream-50 transition hover:bg-spice-700"
+        >
+          Email us
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
-    <div class="space-y-6">
-      <div class="flex gap-4">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📍</span>
-        <div>
-          <h2 class="font-semibold text-spice-800">Location</h2>
-          <p class="mt-1 text-spice-600">{COMPANY.address}</p>
-        </div>
-      </div>
-      {
-        COMPANY.phone && (
-          <div class="flex gap-4">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📞</span>
-            <div>
-              <h2 class="font-semibold text-spice-800">Phone</h2>
-              <p class="mt-1">
-                <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="text-spice-600 hover:text-gold-600">{COMPANY.phone}</a>
-              </p>
-            </div>
+  <section class="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[1fr_320px] lg:items-start">
+    <div class="space-y-10">
+      <!-- Details -->
+      <ul class="reveal space-y-6">
+        <li class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-spice-100 text-spice-700">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.pin} /></svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-spice-800">Location</h2>
+            <p class="mt-1 text-spice-600">{COMPANY.address}</p>
           </div>
-        )
-      }
-      {
-        COMPANY.identifiers.length > 0 && (
-          <div class="flex gap-4">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">🏷️</span>
-            <div>
-              <h2 class="font-semibold text-spice-800">Registrations</h2>
-              <p class="mt-1 text-spice-600">
-                {COMPANY.identifiers.map((i) => <span class="mr-4 inline-block">{i.label}: {i.value}</span>)}
-              </p>
-            </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-spice-100 text-spice-700">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.mail} /></svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-spice-800">Email</h2>
+            <p class="mt-1">
+              <a href={mailHref} class="break-all font-medium text-spice-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-600">
+                {COMPANY.email}
+              </a>
+            </p>
           </div>
-        )
-      }
-      <div class="flex gap-4">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">✉️</span>
-        <div>
-          <h2 class="font-semibold text-spice-800">Email</h2>
-          <p class="mt-1">
-            <a href={`mailto:${COMPANY.email}`} class="text-spice-600 hover:text-gold-600">
-              {COMPANY.email}
-            </a>
-          </p>
+        </li>
+        {
+          COMPANY.phone && (
+            <li class="flex gap-4">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-spice-100 text-spice-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.phone} /></svg>
+              </span>
+              <div>
+                <h2 class="font-semibold text-spice-800">Phone</h2>
+                <p class="mt-1">
+                  <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} class="font-medium text-spice-700 hover:text-gold-600">{COMPANY.phone}</a>
+                </p>
+              </div>
+            </li>
+          )
+        }
+        {
+          COMPANY.identifiers.length > 0 && (
+            <li class="flex gap-4">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-spice-100 text-spice-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.badge} /></svg>
+              </span>
+              <div>
+                <h2 class="font-semibold text-spice-800">Registrations</h2>
+                <p class="mt-1 text-spice-600">
+                  {COMPANY.identifiers.map((i) => <span class="mr-4 inline-block">{i.label}: {i.value}</span>)}
+                </p>
+              </div>
+            </li>
+          )
+        }
+      </ul>
+
+      <!-- What to include -->
+      <div class="reveal rounded-2xl border border-spice-100 bg-spice-50 p-7">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-lg bg-white text-spice-700">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.list} /></svg>
+          </span>
+          <h2 class="font-serif text-xl font-semibold text-spice-800">What to include in your enquiry</h2>
         </div>
+        <ul class="mt-5 space-y-2.5 text-spice-700">
+          {
+            include.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-sm text-spice-600">
+          Not sure about some of these? Send what you have and we&rsquo;ll help
+          fill in the rest.
+        </p>
       </div>
-      <div class="flex gap-4">
-        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-spice-100 text-xl">📝</span>
-        <div>
-          <h2 class="font-semibold text-spice-800">Enquiries</h2>
-          <p class="mt-1 text-spice-600">
-            For product enquiries, please
-            <a href="/quote" class="font-semibold text-spice-700 hover:text-gold-600">request a quote</a>.
-          </p>
-        </div>
+
+      <!-- Quote CTA -->
+      <div class="reveal rounded-2xl bg-spice-800 p-8 text-cream-50">
+        <h2 class="font-serif text-2xl font-bold">Ready to order?</h2>
+        <p class="mt-2 max-w-xl text-cream-200">
+          The fastest way to get pricing is to send us the product, quantity and
+          destination through our quote form.
+        </p>
+        <a href="/quote" class="mt-6 inline-block rounded-lg bg-gold-500 px-6 py-3 font-semibold text-spice-900 transition hover:bg-gold-400">
+          Request a Quote
+        </a>
       </div>
     </div>
 
-    <div class="rounded-3xl bg-spice-50 p-8">
-      <h2 class="font-serif text-xl font-semibold text-spice-800">Ready to order?</h2>
-      <p class="mt-3 text-spice-600">
-        The fastest way to get pricing is to send us the product, quantity and
-        destination through our quote form.
-      </p>
-      <a href="/quote" class="mt-6 inline-block rounded-lg bg-gold-500 px-6 py-3 font-semibold text-spice-900 transition hover:bg-gold-400">
-        Request a Quote
-      </a>
+    <!-- Visual -->
+    <div class="reveal relative mx-auto aspect-[704/1216] w-full max-w-xs overflow-hidden rounded-3xl shadow-lg lg:sticky lg:top-28">
+      <video
+        class="h-full w-full object-cover"
+        data-loop-media
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/video/story-shipping-poster.jpg"
+        aria-label="A container being lifted by a crane at a port at sunset"
+      >
+        <source src="/video/story-shipping.mp4" type="video/mp4" />
+      </video>
+      <span class="absolute bottom-3 left-3 rounded bg-spice-900/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cream-100">
+        Illustrative video
+      </span>
     </div>
   </section>
 </Base>
