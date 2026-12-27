@@ -25,6 +25,8 @@ export interface Product {
   description: string;
   origin: string;
   image: string;
+  /** Optional muted looping clip shown on the product page. */
+  video?: { src: string; poster: string };
   /** Emoji used as a fallback tile when no photo is present. */
   emoji: string;
   featured: boolean;
@@ -43,7 +45,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Madurai Malli jasmine carries a Geographical Indication tag and is renowned worldwide for its intense, lasting fragrance. We source directly from farmer clusters around Madurai, grade by bud size and freshness, and pack to preserve aroma through the cold chain. Suitable for the fresh-flower trade, temple and event markets, dried-flower buyers, and fragrance houses sourcing jasmine concrete and absolute.',
     origin: 'Madurai, Tamil Nadu',
-    image: '/products/jasmine.svg',
+    image: '/video/jasmine-poster.jpg',
+    video: { src: '/video/jasmine.mp4', poster: '/video/jasmine-poster.jpg' },
     emoji: '🌼',
     featured: true,
     forms: ['Fresh buds', 'Dried flowers', 'Jasmine concrete'],
@@ -65,7 +68,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Erode is known as the turmeric city of India, and the region\'s turmeric is valued for its rich colour and curcumin levels. We supply whole fingers, bulbs, and stone-ground powder, sortex-cleaned and tested for moisture and curcumin. Ideal for spice packers, food manufacturers, nutraceutical buyers, and cosmetic formulators.',
     origin: 'Erode & Salem, Tamil Nadu',
-    image: '/products/turmeric.svg',
+    image: '/video/hero-turmeric-poster.jpg',
+    video: { src: '/video/hero-turmeric.mp4', poster: '/video/hero-turmeric-poster.jpg' },
     emoji: '🟡',
     featured: true,
     forms: ['Whole fingers', 'Bulbs', 'Ground powder'],

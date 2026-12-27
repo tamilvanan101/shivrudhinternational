@@ -122,6 +122,22 @@ public/
 
 ---
 
+## Videos
+
+Short muted looping clips live in `public/video/` (each about 1 MB, with a
+`-poster.jpg` still shown first). They are AI-generated, so the site labels them
+"Illustrative video". Used on the home hero (turmeric), the "Packed for export"
+section (packing), and the jasmine and turmeric product pages.
+
+To replace a clip: crop any watermark, remove audio and keep it under about
+5 MB, for example:
+
+```
+ffmpeg -i in.mp4 -an -vf "crop=704:1216:0:0" -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart out.mp4
+```
+
+Clips pause for visitors who set "reduce motion" in their system settings.
+
 ## To do
 
 - [x] Attach the custom domain to the Worker (done, site serves on

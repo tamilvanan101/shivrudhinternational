@@ -39,6 +39,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     </main>
     <Footer />
     <script>
+      // Respect reduced-motion: leave looping clips paused on their poster image.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll<HTMLVideoElement>('video[data-loop-media]').forEach((v) => {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+      }
+
       const items = document.querySelectorAll<HTMLElement>('.reveal');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(

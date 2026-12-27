@@ -56,7 +56,7 @@ const steps = [
         <!-- Muted looping clip. The poster shows first, so the page loads fast. -->
         <div class="relative row-span-2 overflow-hidden rounded-2xl shadow-lg">
           <video
-            id="hero-video"
+            data-loop-media
             class="h-full w-full object-cover"
             autoplay
             muted
@@ -168,6 +168,44 @@ const steps = [
     </div>
   </section>
 
+  <!-- Packing -->
+  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center">
+    <div class="reveal">
+      <h2 class="font-serif text-3xl font-bold text-spice-800">Packed for export</h2>
+      <p class="mt-4 leading-relaxed text-spice-700">
+        Every order is packed to your requirement, so it reaches your port in the
+        condition you expect. Packaging is agreed with you before shipment.
+      </p>
+      <ul class="mt-5 space-y-2 text-spice-700">
+        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> 25 / 50 kg PP or jute bags for whole spices</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Food-grade pouches and cartons for powders and dried flowers</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Vented crates for fresh jasmine</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Custom labelling and palletising on request</li>
+      </ul>
+      <a href="/quote" class="mt-6 inline-block font-semibold text-spice-600 hover:text-gold-600">
+        Tell us your packing needs &rarr;
+      </a>
+    </div>
+    <div class="reveal relative mx-auto aspect-[704/1216] w-full max-w-xs overflow-hidden rounded-2xl shadow-lg md:ml-auto md:mr-0">
+      <video
+        class="h-full w-full object-cover"
+        data-loop-media
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/video/packing-poster.jpg"
+        aria-label="Stacked sealed bags in a clean warehouse"
+      >
+        <source src="/video/packing.mp4" type="video/mp4" />
+      </video>
+      <span class="absolute bottom-2 left-2 rounded bg-spice-900/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cream-100">
+        Illustrative video
+      </span>
+    </div>
+  </section>
+
   <!-- How it works -->
   <section class="mx-auto max-w-6xl px-5 py-16">
     <h2 class="text-center font-serif text-3xl font-bold text-spice-800">How ordering works</h2>
@@ -204,12 +242,4 @@ const steps = [
     </div>
   </section>
 
-  <script>
-    // Respect reduced-motion: keep the poster still instead of playing the loop.
-    const video = document.getElementById('hero-video') as HTMLVideoElement | null;
-    if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.removeAttribute('autoplay');
-      video.pause();
-    }
-  </script>
 </Base>

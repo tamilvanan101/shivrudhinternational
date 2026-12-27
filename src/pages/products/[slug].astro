@@ -34,11 +34,34 @@ const quoteHref = `/quote?product=${encodeURIComponent(product.name)}`;
 
   <section class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
     <!-- Visual -->
-    <img
-      src={product.image}
-      alt={product.name}
-      class="aspect-square w-full rounded-3xl object-cover shadow-sm"
-    />
+    {
+      product.video ? (
+        <div class="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-sm">
+          <video
+            class="h-full w-full object-cover"
+            data-loop-media
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={product.video.poster}
+            aria-label={product.name}
+          >
+            <source src={product.video.src} type="video/mp4" />
+          </video>
+          <span class="absolute bottom-3 left-3 rounded bg-spice-900/60 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cream-100">
+            Illustrative video
+          </span>
+        </div>
+      ) : (
+        <img
+          src={product.image}
+          alt={product.name}
+          class="aspect-square w-full rounded-3xl object-cover shadow-sm"
+        />
+      )
+    }
 
     <!-- Detail -->
     <div>
