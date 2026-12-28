@@ -1,9 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { FEATURED, PRODUCTS, productBySlug } from '../data/products';
+import { PRODUCTS, productBySlug } from '../data/products';
 
 const jasmine = productBySlug('jasmine');
+
+// Bento layout: slug order and tile shape. The two-column mobile grid and the
+// four-column desktop grid share these spans.
+const bento = [
+  { slug: 'jasmine', span: 'col-span-2 row-span-2', big: true, live: true },
+  { slug: 'turmeric', span: 'row-span-2', big: false, live: false },
+  { slug: 'dried-red-chilli', span: '', big: false, live: false },
+  { slug: 'black-pepper', span: '', big: false, live: false },
+  { slug: 'cardamom', span: '', big: false, live: false },
+  { slug: 'moringa', span: '', big: false, live: false },
+]
+  .map((b) => ({ ...b, product: productBySlug(b.slug) }))
+  .filter((b): b is typeof b & { product: NonNullable<typeof b.product> } => b.product !== undefined);
 
 const steps = [
   { n: '1', title: 'Send an enquiry', text: 'Tell us the product, quantity and destination.' },
@@ -119,15 +131,65 @@ const steps = [
   <section class="mx-auto max-w-6xl px-5 py-16">
     <div class="flex items-end justify-between">
       <div>
-        <h2 class="font-serif text-3xl font-bold text-spice-800">Featured products</h2>
-        <p class="mt-2 text-spice-600">Our most requested lines, ready to ship.</p>
+        <h2 class="font-serif text-3xl font-bold text-spice-800">Our products</h2>
+        <p class="mt-2 text-spice-600">{PRODUCTS.length} lines from Tamil Nadu and South India.</p>
       </div>
-      <a href="/products" class="hidden text-sm font-semibold text-spice-600 hover:text-gold-600 sm:block">
+      <a href="/products" class="hidden text-sm font-semibold text-spice-600 hover:text-gold-700 sm:block">
         View all &rarr;
       </a>
     </div>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {FEATURED.map((p) => <div class="reveal"><ProductCard product={p} /></div>)}
+    <div class="mt-8 grid auto-rows-[190px] grid-cols-2 gap-3 sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4">
+      {
+        bento.map(({ product: p, span, big, live }) => (
+          <a
+            href={`/products/${p.slug}`}
+            class:list={['reveal group relative overflow-hidden rounded-3xl bg-spice-900 shadow-sm', span]}
+          >
+            {
+              live && p.video ? (
+                <video
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  data-loop-media
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster={p.video.poster}
+                  aria-label={p.name}
+                >
+                  <source src={p.video.src} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              )
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-spice-900/85 via-spice-900/10 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 text-cream-50 sm:p-5">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-gold-400 sm:text-[11px]">{p.origin}</p>
+              <h3 class:list={['font-serif font-semibold leading-tight', big ? 'text-3xl sm:text-4xl' : 'text-lg sm:text-xl']}>
+                {p.name}
+              </h3>
+              {big && <p class="mt-2 hidden max-w-sm text-sm text-cream-200 sm:block">{p.tagline}</p>}
+            </div>
+          </a>
+        ))
+      }
+      <a
+        href="/quote"
+        class="reveal col-span-2 flex flex-col justify-between rounded-3xl bg-gold-500 p-6 text-spice-900 shadow-sm transition hover:bg-gold-400"
+      >
+        <p class="text-xs font-semibold uppercase tracking-widest">Need a quote?</p>
+        <div>
+          <p class="font-serif text-2xl font-bold leading-tight sm:text-3xl">Tell us the product, quantity and destination.</p>
+          <p class="mt-2 text-sm font-semibold">Request a Quote &rarr;</p>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -161,7 +223,7 @@ const steps = [
           As a trading company, our job is simple: understand what your market
           needs, source it well, and make the export process painless.
         </p>
-        <a href="/about" class="mt-6 inline-block font-semibold text-spice-600 hover:text-gold-600">
+        <a href="/about" class="mt-6 inline-block font-semibold text-spice-600 hover:text-gold-700">
           More about us &rarr;
         </a>
       </div>
@@ -177,12 +239,12 @@ const steps = [
         condition you expect. Packaging is agreed with you before shipment.
       </p>
       <ul class="mt-5 space-y-2 text-spice-700">
-        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> 25 / 50 kg PP or jute bags for whole spices</li>
-        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Food-grade pouches and cartons for powders and dried flowers</li>
-        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Vented crates for fresh jasmine</li>
-        <li class="flex gap-3"><span class="font-bold text-gold-600">&bull;</span> Custom labelling and palletising on request</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-700">&bull;</span> 25 / 50 kg PP or jute bags for whole spices</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-700">&bull;</span> Food-grade pouches and cartons for powders and dried flowers</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-700">&bull;</span> Vented crates for fresh jasmine</li>
+        <li class="flex gap-3"><span class="font-bold text-gold-700">&bull;</span> Custom labelling and palletising on request</li>
       </ul>
-      <a href="/quote" class="mt-6 inline-block font-semibold text-spice-600 hover:text-gold-600">
+      <a href="/quote" class="mt-6 inline-block font-semibold text-spice-600 hover:text-gold-700">
         Tell us your packing needs &rarr;
       </a>
     </div>

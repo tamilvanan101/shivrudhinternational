@@ -26,6 +26,8 @@
   --color-gold-400: #f2c14e;
   --color-gold-500: #e6a817;
   --color-gold-600: #c8890f;
+  /* Darker gold for text on light backgrounds (contrast about 5:1 on cream). */
+  --color-gold-700: #8f5f00;
 
   /* Cream neutrals */
   --color-cream-50: #fdfbf6;
@@ -65,10 +67,34 @@ body {
   opacity: 1;
   transform: none;
 }
+/* Native scroll-driven reveal. Browsers that support view timelines animate
+   with CSS alone (no JavaScript); the rest keep the observer-based version above. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
 }
