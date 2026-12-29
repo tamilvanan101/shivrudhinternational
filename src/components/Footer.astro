@@ -1,4 +1,5 @@
 ---
+import LogoMark from './LogoMark.astro';
 import { COMPANY } from '../data/company';
 const year = new Date().getFullYear();
 ---
@@ -7,9 +8,7 @@ const year = new Date().getFullYear();
   <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-2">
       <div class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-gold-500 font-serif text-lg font-bold text-spice-900">
-          S
-        </span>
+        <LogoMark class="h-9 w-9" />
         <span class="font-serif text-lg font-semibold">Shivrudh International</span>
       </div>
       <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream-200">
