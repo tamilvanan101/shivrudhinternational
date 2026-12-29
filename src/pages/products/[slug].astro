@@ -158,23 +158,23 @@ const productLd = [
     facts.length > 0 && (
       <section class="border-y border-spice-100 bg-cream-100">
         <h2 class="sr-only">Key facts</h2>
-        <dl class="mx-auto grid max-w-6xl gap-px px-5 sm:grid-cols-3">
+        <ul class="mx-auto grid max-w-6xl gap-px px-5 sm:grid-cols-3">
           {
             facts.map((f) => (
-              <div class="reveal flex gap-4 py-6 sm:px-5 sm:first:pl-0">
+              <li class="reveal flex gap-4 py-6 sm:px-5 sm:first:pl-0">
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-spice-700 shadow-sm">
                   <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d={f.icon} />
                   </svg>
                 </span>
                 <div>
-                  <dt class="text-xs font-semibold uppercase tracking-wider text-spice-600">{f.label}</dt>
-                  <dd class="mt-0.5 font-medium text-spice-800">{f.value}</dd>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-spice-600">{f.label}</p>
+                  <p class="mt-0.5 font-medium text-spice-800">{f.value}</p>
                 </div>
-              </div>
+              </li>
             ))
           }
-        </dl>
+        </ul>
       </section>
     )
   }
