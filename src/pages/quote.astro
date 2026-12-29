@@ -6,116 +6,185 @@ import { COMPANY } from '../data/company';
 // Set PUBLIC_WEB3FORMS_KEY as a build variable on the host. Web3Forms keys are
 // designed to be public, so this only keeps the key out of git history.
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+const field =
+  'mt-1.5 w-full rounded-xl border border-spice-200 bg-white px-4 py-3 text-spice-800 outline-none transition placeholder:text-spice-600/60 focus:border-spice-600 focus:ring-4 focus:ring-spice-200';
+const label = 'block text-sm font-semibold text-spice-800';
 ---
 
-<Base title="Request a Quote — Shivrudh International" description="Request a quote for jasmine, turmeric and Tamil Nadu spices. Tell us the product, quantity and destination.">
-  <section class="border-b border-spice-100 bg-spice-800 text-cream-50">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <h1 class="font-serif text-4xl font-bold">Request a Quote</h1>
-      <p class="mt-3 max-w-2xl text-cream-200">
-        Share a few details and our team will respond with specifications,
-        pricing and lead time. No obligation.
+<Base title="Request a Quote — Shivrudh International" description="Request a quote for jasmine, turmeric and Tamil Nadu spices. Choose your product, then tell us the quantity and destination.">
+  <!-- Intro -->
+  <section class="relative overflow-hidden bg-spice-800 text-cream-50">
+    <div
+      class="absolute inset-0 opacity-25"
+      style="background-image: radial-gradient(circle at 12% 30%, #e6a817 0, transparent 35%), radial-gradient(circle at 88% 80%, #729c63 0, transparent 40%);"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-5 py-16">
+      <span class="inline-block rounded-full bg-spice-700 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-400">
+        Request a quote
+      </span>
+      <h1 class="mt-5 max-w-3xl font-serif text-4xl font-bold leading-tight sm:text-5xl">
+        Tell us what you need.
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-cream-200">
+        Two short steps. We&rsquo;ll reply with specifications, pricing and lead
+        time. No obligation.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-3">
-    <!-- Form -->
-    <form
-      action="https://api.web3forms.com/submit"
-      method="POST"
-      class="lg:col-span-2 space-y-5"
-    >
-      <!-- Web3Forms: replace with your own access key from https://web3forms.com (free) -->
-      <input type="hidden" name="access_key" value={web3formsKey} />
-      <input type="hidden" name="subject" value="New quote request — Shivrudh International" />
-      <input type="hidden" name="from_name" value="Shivrudh International Website" />
-      <!-- Honeypot spam trap -->
-      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+  <section class="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1fr_340px] lg:items-start">
+    <div>
+      <form id="quote-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-12">
+        <!-- Web3Forms: the key comes from the PUBLIC_WEB3FORMS_KEY build variable -->
+        <input type="hidden" name="access_key" value={web3formsKey} />
+        <input type="hidden" name="subject" value="New quote request — Shivrudh International" />
+        <input type="hidden" name="from_name" value="Shivrudh International Website" />
+        <!-- Honeypot spam trap -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
 
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label for="name" class="block text-sm font-semibold text-spice-700">Your name *</label>
-          <input
-            id="name" name="name" type="text" required
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          />
-        </div>
-        <div>
-          <label for="company" class="block text-sm font-semibold text-spice-700">Company</label>
-          <input
-            id="company" name="company" type="text"
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          />
-        </div>
-        <div>
-          <label for="email" class="block text-sm font-semibold text-spice-700">Email *</label>
-          <input
-            id="email" name="email" type="email" required
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          />
-        </div>
-        <div>
-          <label for="country" class="block text-sm font-semibold text-spice-700">Destination country</label>
-          <input
-            id="country" name="country" type="text"
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          />
-        </div>
-        <div>
-          <label for="product" class="block text-sm font-semibold text-spice-700">Product of interest</label>
-          <select
-            id="product" name="product"
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          >
-            <option value="">Select a product</option>
+        <!-- Step 1 -->
+        <fieldset>
+          <legend class="flex items-center gap-3">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-gold-500 text-sm font-bold text-spice-900">1</span>
+            <span class="font-serif text-2xl font-bold text-spice-800">What do you need?</span>
+          </legend>
+          <p class="mt-2 text-sm text-spice-600">Choose a product. You can add more detail below.</p>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {
-              PRODUCTS.map((p) => (
-                <option value={p.name}>{p.name}</option>
+              PRODUCTS.map((p, i) => (
+                <label class="relative cursor-pointer">
+                  <input type="radio" name="product" value={p.name} required={i === 0} class="peer sr-only" />
+                  <span class="block overflow-hidden rounded-2xl border-2 border-spice-100 bg-white transition hover:border-spice-300 peer-checked:border-gold-500 peer-checked:shadow-md peer-focus-visible:ring-4 peer-focus-visible:ring-gold-400/60">
+                    <img src={p.image} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                    <span class="block px-3 py-2.5 text-sm font-semibold text-spice-800">{p.name}</span>
+                  </span>
+                  <span class="pointer-events-none absolute right-2 top-2 hidden h-6 w-6 place-items-center rounded-full bg-gold-500 text-spice-900 shadow peer-checked:grid">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  </span>
+                </label>
               ))
             }
-            <option value="Other">Other / multiple</option>
-          </select>
-        </div>
+            <label class="relative col-span-2 cursor-pointer sm:col-span-3">
+              <input type="radio" name="product" value="Other / multiple" class="peer sr-only" />
+              <span class="block rounded-2xl border-2 border-dashed border-spice-200 bg-white px-4 py-3.5 text-sm font-semibold text-spice-800 transition hover:border-spice-300 peer-checked:border-solid peer-checked:border-gold-500 peer-checked:shadow-md peer-focus-visible:ring-4 peer-focus-visible:ring-gold-400/60">
+                Other or several products <span class="font-normal text-spice-600">&mdash; describe them in the message</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="quantity" class={label}>Estimated quantity</label>
+              <input id="quantity" name="quantity" type="text" placeholder="e.g. 2 x 20ft container" class={field} autocomplete="off" />
+            </div>
+            <div>
+              <label for="country" class={label}>Destination country</label>
+              <input id="country" name="country" type="text" placeholder="e.g. Singapore" class={field} autocomplete="country-name" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset>
+          <legend class="flex items-center gap-3">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-gold-500 text-sm font-bold text-spice-900">2</span>
+            <span class="font-serif text-2xl font-bold text-spice-800">How do we reach you?</span>
+          </legend>
+
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class={label}>Your name <span class="text-gold-700">*</span></label>
+              <input id="name" name="name" type="text" required class={field} autocomplete="name" />
+            </div>
+            <div>
+              <label for="company" class={label}>Company</label>
+              <input id="company" name="company" type="text" class={field} autocomplete="organization" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="email" class={label}>Email <span class="text-gold-700">*</span></label>
+              <input id="email" name="email" type="email" required class={field} autocomplete="email" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="message" class={label}>Message</label>
+              <textarea
+                id="message" name="message" rows="5"
+                placeholder="Grade, packaging, target specifications, delivery terms…"
+                class={field}
+              ></textarea>
+            </div>
+          </div>
+        </fieldset>
+
         <div>
-          <label for="quantity" class="block text-sm font-semibold text-spice-700">Estimated quantity</label>
-          <input
-            id="quantity" name="quantity" type="text" placeholder="e.g. 2 x 20ft container"
-            class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-          />
+          <p
+            id="form-unavailable"
+            role="alert"
+            class="mb-5 hidden rounded-xl border border-gold-500 bg-gold-400/20 px-4 py-3 text-sm text-spice-800"
+          >
+            Online submission is not active yet. Please email us at{' '}
+            <a href={`mailto:${COMPANY.email}`} class="font-semibold underline">{COMPANY.email}</a>.
+          </p>
+          <p
+            id="form-error"
+            role="alert"
+            class="mb-5 hidden rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
+          >
+            Sorry, your request could not be sent. Please try again, or email us at{' '}
+            <a href={`mailto:${COMPANY.email}`} class="font-semibold underline">{COMPANY.email}</a>.
+          </p>
+          <button
+            id="submit-btn"
+            type="submit"
+            class="rounded-xl bg-gold-500 px-8 py-3.5 font-semibold text-spice-900 shadow-sm transition hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-400/60 disabled:cursor-wait disabled:opacity-70"
+          >
+            Send request
+          </button>
+          <p class="mt-3 text-xs text-spice-600">
+            We respect your privacy. Your details are used only to respond to this enquiry.
+          </p>
+        </div>
+      </form>
+
+      <!-- Success state -->
+      <div id="form-success" tabindex="-1" class="hidden rounded-3xl focus:outline-none border border-spice-100 bg-spice-50 p-8 text-center sm:p-12">
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-spice-900">
+          <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </span>
+        <h2 class="mt-5 font-serif text-3xl font-bold text-spice-800">Thank you, we have your request.</h2>
+        <p class="mx-auto mt-3 max-w-md text-spice-600">
+          We&rsquo;ll review it and reply with specifications, pricing and lead
+          time to the email you gave us.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a href="/products" class="rounded-xl bg-spice-600 px-6 py-3 font-semibold text-cream-50 transition hover:bg-spice-700">Browse products</a>
+          <a href="/" class="rounded-xl border border-spice-200 px-6 py-3 font-semibold text-spice-700 transition hover:bg-white">Back to home</a>
         </div>
       </div>
-
-      <div>
-        <label for="message" class="block text-sm font-semibold text-spice-700">Message</label>
-        <textarea
-          id="message" name="message" rows="5"
-          placeholder="Tell us about your requirement — grade, packaging, target specs, delivery terms..."
-          class="mt-1.5 w-full rounded-lg border border-spice-200 bg-white px-3.5 py-2.5 text-spice-800 outline-none focus:border-spice-500 focus:ring-2 focus:ring-spice-200"
-        ></textarea>
-      </div>
-
-      <p
-        id="form-unavailable"
-        class="hidden rounded-lg border border-gold-500 bg-gold-400/20 px-4 py-3 text-sm text-spice-800"
-      >
-        Online submission is not active yet. Please email us at
-        <a href={`mailto:${COMPANY.email}`} class="font-semibold underline">{COMPANY.email}</a>.
-      </p>
-
-      <button
-        type="submit"
-        class="rounded-lg bg-gold-500 px-7 py-3 font-semibold text-spice-900 shadow-sm transition hover:bg-gold-400"
-      >
-        Send Request
-      </button>
-      <p class="text-xs text-spice-600">
-        We respect your privacy. Your details are used only to respond to this enquiry.
-      </p>
-    </form>
+    </div>
 
     <!-- Sidebar -->
-    <aside class="space-y-6">
+    <aside class="space-y-6 lg:sticky lg:top-28">
+      <div class="rounded-2xl border border-spice-100 bg-white p-6 shadow-sm">
+        <h2 class="font-serif text-lg font-semibold text-spice-800">Your enquiry</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-spice-600">Product</dt>
+            <dd id="sum-product" class="mt-0.5 font-medium text-spice-800">Not chosen yet</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-spice-600">Quantity</dt>
+            <dd id="sum-quantity" class="mt-0.5 font-medium text-spice-800">Not set</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-spice-600">Destination</dt>
+            <dd id="sum-country" class="mt-0.5 font-medium text-spice-800">Not set</dd>
+          </div>
+        </dl>
+      </div>
+
       <div class="rounded-2xl border border-spice-100 bg-spice-50 p-6">
         <h2 class="font-serif text-lg font-semibold text-spice-800">What happens next</h2>
         <ol class="mt-4 space-y-3 text-sm text-spice-700">
@@ -124,33 +193,90 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
           <li class="flex gap-3"><span class="font-bold text-gold-700">3.</span> We arrange samples and finalise terms.</li>
         </ol>
       </div>
+
       <div class="rounded-2xl border border-spice-100 bg-white p-6">
         <h2 class="font-serif text-lg font-semibold text-spice-800">Prefer email?</h2>
-        <p class="mt-2 text-sm text-spice-600">
-          Write to us directly at
-          <a href="mailto:info@shivrudhinternational.com" class="font-semibold text-spice-700 hover:text-gold-700">info@shivrudhinternational.com</a>
-        </p>
+        <p class="mt-2 text-sm text-spice-600">Write to us directly at</p>
+        <a href={`mailto:${COMPANY.email}`} class="mt-1 block font-semibold text-spice-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">{COMPANY.email}</a>
       </div>
     </aside>
   </section>
 
   <script>
-    // Static build cannot read the query string, so preselect in the browser.
-    // /quote?product=Turmeric selects the matching option.
-    const wanted = new URLSearchParams(window.location.search).get('product');
-    const select = document.getElementById('product') as HTMLSelectElement | null;
-    if (wanted && select) {
-      const match = Array.from(select.options).find((o) => o.value === wanted);
-      if (match) select.value = match.value;
-    }
+    const form = document.getElementById('quote-form') as HTMLFormElement | null;
+    if (form) {
+      const $ = (id: string) => document.getElementById(id);
+      const radios = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="product"]'));
+      const qty = form.querySelector<HTMLInputElement>('#quantity');
+      const country = form.querySelector<HTMLInputElement>('#country');
 
-    // Without an access key the form cannot deliver, so say so instead of failing.
-    const form = document.querySelector('form');
-    const key = form?.querySelector<HTMLInputElement>('input[name="access_key"]')?.value;
-    if (form && !key) {
-      form.addEventListener('submit', (e) => {
+      // Static build cannot read the query string, so preselect in the browser.
+      // /quote?product=Turmeric selects the matching tile.
+      const wanted = new URLSearchParams(window.location.search).get('product');
+      if (wanted) {
+        const match = radios.find((r) => r.value === wanted);
+        if (match) match.checked = true;
+      }
+
+      // Keep the sidebar summary in step with the form.
+      const setText = (id: string, value: string, empty: string) => {
+        const el = $(id);
+        if (el) el.textContent = value.trim() === '' ? empty : value.trim();
+      };
+      const refresh = () => {
+        setText('sum-product', radios.find((r) => r.checked)?.value ?? '', 'Not chosen yet');
+        setText('sum-quantity', qty?.value ?? '', 'Not set');
+        setText('sum-country', country?.value ?? '', 'Not set');
+      };
+      form.addEventListener('input', refresh);
+      form.addEventListener('change', refresh);
+      refresh();
+
+      // Send in the page, so the visitor sees a thank-you instead of leaving the site.
+      const key = form.querySelector<HTMLInputElement>('input[name="access_key"]')?.value;
+      const btn = $('submit-btn') as HTMLButtonElement | null;
+      const hide = (id: string) => $(id)?.classList.add('hidden');
+      const show = (id: string) => $(id)?.classList.remove('hidden');
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        document.getElementById('form-unavailable')?.classList.remove('hidden');
+        hide('form-error');
+        hide('form-unavailable');
+
+        // Without an access key the form cannot deliver, so say so instead of failing.
+        if (!key) {
+          show('form-unavailable');
+          return;
+        }
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Sending…';
+        }
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          const data = await res.json().catch(() => ({}) as { success?: boolean });
+          if (res.ok && data.success) {
+            form.classList.add('hidden');
+            show('form-success');
+            $('form-success')?.focus();
+            form.reset();
+            refresh();
+          } else {
+            show('form-error');
+          }
+        } catch {
+          show('form-error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Send request';
+          }
+        }
       });
     }
   </script>
