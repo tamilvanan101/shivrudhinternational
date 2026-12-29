@@ -1,4 +1,5 @@
 ---
+import LogoMark from './LogoMark.astro';
 const { pathname } = Astro.url;
 function isActive(href: string): boolean {
   if (href === '/') return pathname === '/';
@@ -12,14 +13,10 @@ const links = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-spice-100 bg-cream-50/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+<header id="site-header" class="sticky transition-shadow duration-300 data-[scrolled]:shadow-md top-0 z-50 border-b border-spice-100 bg-cream-50/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 transition-all duration-300 [#site-header[data-scrolled]_&]:py-2.5">
     <a href="/" class="flex items-center gap-2.5 group">
-      <span
-        class="grid h-9 w-9 place-items-center rounded-lg bg-spice-600 font-serif text-lg font-bold text-cream-50 transition group-hover:bg-spice-700"
-      >
-        S
-      </span>
+      <LogoMark class="h-9 w-9 transition group-hover:scale-105" />
       <span class="leading-tight">
         <span class="block font-serif text-lg font-semibold text-spice-800">Shivrudh International</span>
         <span class="block text-[11px] uppercase tracking-widest text-spice-600">Tamil Nadu Spice Exports</span>
@@ -77,3 +74,10 @@ const links = [
     </div>
   </div>
 </header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
