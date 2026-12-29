@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import OriginMap from '../components/OriginMap.astro';
 import { PRODUCTS } from '../data/products';
 import { ABOUT_VIDEO_ID } from '../data/company';
 
@@ -115,6 +116,26 @@ const steps = [
       <span class="absolute bottom-3 left-3 rounded bg-spice-900/80 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cream-100">
         Illustrative video
       </span>
+    </div>
+  </section>
+
+  <!-- Origins map -->
+  <section class="border-y border-cream-200 bg-cream-100">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div class="reveal">
+        <h2 class="font-serif text-3xl font-bold text-spice-800">Where it comes from</h2>
+        <p class="mt-4 text-lg leading-relaxed text-spice-700">
+          Madurai is known for its jasmine, and Erode and Salem for turmeric. Our
+          other lines come from across Tamil Nadu and the wider south, including
+          the Western Ghats.
+        </p>
+        <p class="mt-4 leading-relaxed text-spice-600">
+          Select a pin on the map to see the product, or pick one from the list.
+        </p>
+      </div>
+      <div class="reveal rounded-3xl border border-spice-100 bg-white p-4 shadow-sm sm:p-6">
+        <OriginMap />
+      </div>
     </div>
   </section>
 

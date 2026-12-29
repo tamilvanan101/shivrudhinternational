@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import OriginMap from '../components/OriginMap.astro';
 import { PRODUCTS, productBySlug } from '../data/products';
 
 const jasmine = productBySlug('jasmine');
@@ -196,20 +197,9 @@ const steps = [
   <!-- Origins -->
   <section class="bg-spice-50">
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center">
-      <div class="reveal rounded-2xl bg-spice-800 p-8 text-cream-50 shadow-md">
-        <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Where it grows</p>
-        <ul class="mt-5 divide-y divide-spice-700">
-          {
-            PRODUCTS.map((p) => (
-              <li class="flex items-baseline justify-between gap-4 py-3">
-                <a href={`/products/${p.slug}`} class="font-serif text-lg font-semibold hover:text-gold-400">
-                  {p.name}
-                </a>
-                <span class="text-right text-sm text-cream-200">{p.origin}</span>
-              </li>
-            ))
-          }
-        </ul>
+      <div class="reveal rounded-3xl border border-spice-100 bg-white p-3 shadow-sm sm:p-4">
+        <OriginMap showList={false} />
+        <p class="px-2 pb-1 pt-3 text-center text-sm text-spice-600">Select a pin to see the product.</p>
       </div>
       <div class="reveal">
         <h2 class="font-serif text-3xl font-bold text-spice-800">Rooted in Tamil Nadu</h2>

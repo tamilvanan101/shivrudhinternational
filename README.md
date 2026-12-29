@@ -140,6 +140,14 @@ ffmpeg -i in.mp4 -an -vf "crop=704:1216:0:0" -c:v libx264 -crf 27 -pix_fmt yuv42
 
 Clips pause for visitors who set "reduce motion" in their system settings.
 
+## Origin map
+
+The Tamil Nadu map on Home and About is drawn from
+[Natural Earth](https://www.naturalearthdata.com/) 1:50m Admin 1 boundaries
+(public domain), converted once into SVG paths in `src/data/map-tamil-nadu.ts`.
+Pins and their links are set in `src/data/origins.ts`. To add a pin, add an
+entry with its latitude, longitude and the product page it links to.
+
 ## To do
 
 - [x] Attach the custom domain to the Worker (done, site serves on

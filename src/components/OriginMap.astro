@@ -1,0 +1,105 @@
+---
+import { PRODUCTS } from '../data/products';
+import { ORIGIN_PINS, MAP_LABELS } from '../data/origins';
+import {
+  MAP_WIDTH,
+  MAP_HEIGHT,
+  TAMIL_NADU_PATH,
+  NEIGHBOUR_PATHS,
+  project,
+} from '../data/map-tamil-nadu';
+
+interface Props {
+  /** Show the list of every product and where it comes from, under the map. */
+  showList?: boolean;
+}
+const { showList = true } = Astro.props;
+
+// Pins are real links laid over the map in percentages, so their text stays a
+// readable size on any screen instead of shrinking with the drawing.
+const pins = ORIGIN_PINS.map((p) => {
+  const { x, y } = project(p.lon, p.lat);
+  return { ...p, left: ((x / MAP_WIDTH) * 100).toFixed(2), top: ((y / MAP_HEIGHT) * 100).toFixed(2) };
+});
+const labels = MAP_LABELS.map((l) => ({ ...l, ...project(l.lon, l.lat) }));
+// The state name sits in the open northern interior, clear of the pins and their labels.
+const nameLabel = project(78.85, 12.2);
+---
+
+<figure>
+  <div
+    class="relative overflow-hidden rounded-2xl"
+    role="group"
+    aria-label="Map of Tamil Nadu showing where our produce comes from. Pins link to the products."
+  >
+    <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} class="block h-auto w-full" aria-hidden="true">
+      <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="var(--color-cream-100)" />
+
+      {NEIGHBOUR_PATHS.map((n) => <path d={n.d} fill="var(--color-spice-100)" stroke="#fff" stroke-width="2" stroke-linejoin="round" />)}
+      <path d={TAMIL_NADU_PATH} fill="var(--color-spice-600)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" />
+
+      {
+        labels.map((l) => (
+          <text
+            x={l.x}
+            y={l.y}
+            text-anchor="middle"
+            font-size={l.italic ? 18 : 16}
+            font-style={l.italic ? 'italic' : 'normal'}
+            letter-spacing={l.italic ? 0 : 2}
+            fill="var(--color-spice-600)"
+          >
+            {l.text}
+          </text>
+        ))
+      }
+
+      <text x={nameLabel.x} y={nameLabel.y} text-anchor="middle" font-size="21" letter-spacing="5" fill="var(--color-cream-100)" opacity="0.85">
+        TAMIL NADU
+      </text>
+    </svg>
+
+    {
+      pins.map((p) => (
+        <a
+          href={`/products/${p.slug}`}
+          aria-label={`${p.name}: ${p.product}. View product`}
+          class="group absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center focus-visible:outline-none"
+          style={`left:${p.left}%;top:${p.top}%`}
+        >
+          <span class="absolute h-[18px] w-[18px] rounded-full bg-gold-500 opacity-60 motion-safe:animate-ping" aria-hidden="true"></span>
+          <span class="relative h-[18px] w-[18px] rounded-full border-[3px] border-spice-900 bg-gold-500 transition group-hover:scale-125 group-focus-visible:scale-125 group-focus-visible:ring-4 group-focus-visible:ring-gold-400/70" aria-hidden="true"></span>
+          <span
+            class:list={[
+              'absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-spice-700 bg-cream-50 px-2.5 py-1 text-[13px] font-semibold leading-none text-spice-800 shadow-sm transition sm:px-3 sm:text-sm',
+              'group-hover:bg-gold-400 group-focus-visible:bg-gold-400 group-focus-visible:ring-4 group-focus-visible:ring-gold-400/70',
+              p.side === 'left' ? 'right-[calc(50%+16px)]' : 'left-[calc(50%+16px)]',
+            ]}
+          >
+            {p.name}<span class="hidden sm:inline"> &middot; {p.product}</span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    showList && (
+      <figcaption class="mt-6">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-spice-600">Where each product comes from</h3>
+        <ul class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+          {
+            PRODUCTS.map((p) => (
+              <li>
+                <a href={`/products/${p.slug}`} class="group flex items-baseline justify-between gap-3 border-b border-spice-100 py-2 text-sm">
+                  <span class="font-semibold text-spice-800 group-hover:text-gold-700">{p.name}</span>
+                  <span class="text-right text-spice-600">{p.origin}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </figcaption>
+    )
+  }
+</figure>
