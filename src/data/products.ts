@@ -14,8 +14,12 @@ export interface ProductSpec {
   value: string;
 }
 
+export type ProductCategory = 'Spices' | 'Flowers' | 'Herbs';
+
 export interface Product {
   slug: string;
+  /** Used for the filter chips on the Products page. */
+  category: ProductCategory;
   name: string;
   botanical?: string;
   tagline: string;
@@ -37,6 +41,7 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     slug: 'jasmine',
+    category: 'Flowers',
     name: 'Jasmine Flowers',
     botanical: 'Jasminum sambac (Madurai Malli)',
     tagline: 'The fragrance of Madurai, packed for the world.',
@@ -60,6 +65,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'turmeric',
+    category: 'Spices',
     name: 'Turmeric',
     botanical: 'Curcuma longa (Erode / Salem)',
     tagline: 'High-curcumin turmeric from the turmeric capital of India.',
@@ -83,6 +89,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'dried-red-chilli',
+    category: 'Spices',
     name: 'Dried Red Chilli',
     botanical: 'Capsicum annuum',
     tagline: 'Vivid colour, controlled heat.',
@@ -106,6 +113,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'black-pepper',
+    category: 'Spices',
     name: 'Black Pepper',
     botanical: 'Piper nigrum',
     tagline: 'The king of spices, cleaned to export grade.',
@@ -128,6 +136,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'cardamom',
+    category: 'Spices',
     name: 'Cardamom',
     botanical: 'Elettaria cardamomum',
     tagline: 'Green gold from the Western Ghats.',
@@ -150,6 +159,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'moringa',
+    category: 'Herbs',
     name: 'Moringa',
     botanical: 'Moringa oleifera',
     tagline: 'The Tamil Nadu superfood, dried and milled.',
