@@ -98,3 +98,13 @@ body {
     animation: none;
   }
 }
+
+/* Quiet texture for the dark green bands: a soft gold glow top-right and a
+   fine diagonal weave, so large flat areas do not look empty. */
+.bg-spice-800.text-cream-50,
+.bg-spice-800.text-cream-100 {
+  background-image:
+    radial-gradient(60rem 28rem at 100% 0%, rgb(230 168 23 / 0.1), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 100%, rgb(114 156 99 / 0.16), transparent 60%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 14px);
+}
